@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="晴日天气主页：查看今日天气、中国各地气温与穿搭建议。">
+    <title>晴日 · 天气主页</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/weather-art.css">
+    <link rel="stylesheet" href="styles/newtab.css">
+  </head>
+  <body class="newtab-body">
+    <div class="ambient ambient-sun" aria-hidden="true"></div>
+    <div class="ambient ambient-cloud" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="newtab.html" aria-label="晴日 QINGRI WEATHER · 天气主页" title="晴日天气主页">
+          <img class="brand-icon" src="icons/icon48.png" width="38" height="38" alt="">
+          <span class="brand-copy">
+            <span class="brand-name">晴日</span>
+            <span class="brand-en">QINGRI WEATHER</span>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="timezone-note">中国标准时间 · UTC+8</span>
+          <button class="icon-button" id="refresh-button" data-testid="refresh-button" type="button" aria-label="刷新天气" title="刷新天气">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 6.1"/>
+              <path d="M20 4v7h-7"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="greeting-title">
+        <div class="intro-copy">
+          <p class="eyebrow">TODAY, GENTLY</p>
+          <h1 id="greeting-title" data-testid="greeting-title">你好，今天也要好好照顾自己。</h1>
+        </div>
+        <div class="now" aria-label="当前北京时间">
+          <time class="clock" id="clock" data-testid="clock">--:--</time>
+          <p class="date-line" id="date-line" data-testid="date-line">正在读取日期</p>
+        </div>
+      </section>
+
+      <main class="dashboard" id="dashboard" aria-busy="true">
+        <article class="weather-card" id="weather-card" data-testid="weather-card" data-sky="partly-day" data-state="loading" aria-label="今日天气">
+          <div class="weather-loading" id="weather-loading" data-testid="weather-loading">
+            <div class="loading-orbit" aria-hidden="true"><span></span></div>
+            <p class="loading-title">正在抬头看看天气…</p>
+            <p class="loading-sub">今日预报马上就好</p>
+          </div>
+
+          <div class="weather-error" id="weather-error" data-testid="weather-error" hidden>
+            <div class="error-glyph" aria-hidden="true">
+              <svg width="72" height="56" viewBox="0 0 80 64" fill="none">
+                <path d="M22 48h38a13 13 0 0 0 2-25.8A21 21 0 0 0 21 26a11 11 0 0 0 1 22Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 56c-2 2-2 3 0 4M45 56c-2 2-2 3 0 4M58 56c-2 2-2 3 0 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+              </svg>
+            </div>
+            <p class="error-title">天气暂时走丢了</p>
+            <p class="error-message" id="weather-error-message" data-testid="weather-error-message">请检查网络后再试一次。</p>
+            <button class="ghost-button ghost-button-light" id="retry-button" data-testid="retry-button" type="button">重新获取天气</button>
+          </div>
+
+          <div class="weather-content" id="weather-content" data-testid="weather-content" hidden>
+            <div class="weather-top">
+              <button class="location-button" id="location-button" data-testid="location-button" type="button" aria-haspopup="dialog" aria-controls="city-dialog" aria-keyshortcuts="/" title="切换城市（快捷键 /）">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span class="location-label" id="weather-location" data-testid="location-label">选择城市</span>
+                <svg class="location-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+              <div class="update-status" id="update-status" data-testid="update-status" data-status="idle" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="update-status-text" id="update-status-text">正在获取天气…</span>
+              </div>
+            </div>
+
+            <div class="weather-main">
+              <div class="weather-reading">
+                <span class="current-temp" id="current-temp" data-testid="current-temp">--°</span>
+                <div class="condition-row">
+                  <span class="condition" id="condition-label" data-testid="condition-label">—</span>
+                  <span class="feels-like" id="feels-like" data-testid="feels-like">体感 --°</span>
+                </div>
+                <p class="weather-story" id="weather-story" data-testid="weather-story"></p>
+              </div>
+              <div class="weather-art" id="weather-art" data-testid="weather-art" aria-hidden="true"></div>
+            </div>
+
+            <dl class="metrics" aria-label="今日天气指标">
+              <div class="metric">
+                <dt>最高 / 最低</dt>
+                <dd id="metric-high-low" data-testid="high-low">--° / --°</dd>
+              </div>
+              <div class="metric">
+                <dt>降水概率</dt>
+                <dd id="metric-rain-chance" data-testid="rain-chance">--%</dd>
+              </div>
+              <div class="metric">
+                <dt>相对湿度</dt>
+                <dd id="metric-humidity" data-testid="humidity">--%</dd>
+              </div>
+              <div class="metric">
+                <dt>风向风速</dt>
+                <dd id="metric-wind" data-testid="wind">--</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="advice-card" id="advice-card" data-testid="advice-card" data-state="loading" aria-label="今日穿搭">
+          <div class="advice-loading" id="advice-loading" aria-hidden="true">
+            <div class="skeleton skeleton-eyebrow"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-lead"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line skeleton-short"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-tip"></div>
+          </div>
+
+          <div class="advice-placeholder" id="advice-placeholder" data-testid="advice-placeholder" hidden>
+            <div class="placeholder-mark" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1"/>
+                <path d="M8 20h8M9 17.2a4.5 4.5 0 1 1 6 0c-.7.7-1 1.3-1 1.8h-4c0-.5-.3-1.1-1-1.8Z"/>
+              </svg>
+            </div>
+            <p class="eyebrow">OUTFIT NOTES</p>
+            <h2>今日穿搭</h2>
+            <p class="placeholder-copy">等天气回来，再为你搭配今天。</p>
+          </div>
+
+          <div class="advice-content" id="advice-content" hidden>
+            <header class="advice-head">
+              <div>
+                <p class="eyebrow">OUTFIT NOTES</p>
+                <h2>今日穿搭</h2>
+              </div>
+              <span class="advice-basis" id="advice-basis" data-testid="advice-basis">按体感温度 --°C 推荐</span>
+            </header>
+            <div class="advice-lead">
+              <h3 id="advice-tier" data-testid="advice-tier">—</h3>
+              <p id="advice-summary" data-testid="advice-summary"></p>
+            </div>
+            <dl class="outfit-list" id="advice-items" data-testid="advice-items"></dl>
+            <div class="advice-tip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6M10 21h4"/>
+                <path d="M8.5 14.5a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/>
+              </svg>
+              <p id="advice-tip" data-testid="advice-tip"></p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <section class="panel hourly-panel" id="hourly-panel" data-testid="hourly-panel" data-state="loading" aria-labelledby="hourly-title">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">NEXT 24 HOURS</p>
+            <h2 id="hourly-title">未来 24 小时</h2>
+          </div>
+          <p class="panel-hint">逐时气温 · 降水概率</p>
+        </header>
+        <div class="hourly-list" id="hourly-list" data-testid="hourly-list" role="list" aria-label="未来 24 小时逐时天气（可横向滚动）" tabindex="0"></div>
+        <p class="strip-empty" id="hourly-empty">正在准备逐时天气…</p>
+      </section>
+
+      <section class="panel weekly-panel" id="weekly-panel" data-testid="weekly-panel" data-state="loading" aria-labelledby="weekly-title">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">THE WEEK AHEAD</p>
+            <h2 id="weekly-title">未来 7 天</h2>
+          </div>
+          <p class="panel-hint">最高温 / 最低温 · 降水概率</p>
+        </header>
+        <div class="weekly-list" id="weekly-list" data-testid="weekly-list" role="list" aria-label="未来七天天气预报（可横向滚动）" tabindex="0"></div>
+        <p class="strip-empty" id="weekly-empty">正在准备一周天气…</p>
+      </section>
+
+      <footer class="footer">
+        <p>天气数据来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · 城市数据来自 <a href="https://geo.datav.aliyun.com/" target="_blank" rel="noopener noreferrer">DataV.GeoAtlas</a></p>
+        <p>仅供生活参考 · 愿你每次出门都刚刚好</p>
+      </footer>
+    </div>
+
+    <dialog class="city-dialog" id="city-dialog" data-testid="city-dialog" aria-labelledby="city-dialog-title" aria-modal="true">
+      <div class="city-panel">
+        <header class="city-header">
+          <div>
+            <p class="eyebrow">FIND YOUR PLACE</p>
+            <h2 id="city-dialog-title">你现在在哪里？</h2>
+            <p class="city-sub">选择省、市或区县，天气会为你切换到那里。</p>
+          </div>
+          <button class="icon-button city-close" id="city-close" data-testid="city-close" type="button" aria-label="关闭城市选择">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="search-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input id="city-search" data-testid="city-search" type="search" role="combobox" aria-expanded="false" aria-controls="city-results" aria-autocomplete="list" aria-activedescendant="" aria-label="搜索城市或区县" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索城市或区县，如：朝阳区、杭州、chongqing" maxlength="40">
+          <button class="search-clear" id="city-search-clear" data-testid="city-search-clear" type="button" aria-label="清空搜索" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="city-body">
+          <section class="hot-cities" id="hot-cities-section" data-testid="hot-cities-section" aria-labelledby="hot-cities-title">
+            <h3 id="hot-cities-title">热门城市</h3>
+            <div class="hot-grid" id="hot-cities" data-testid="hot-cities"></div>
+          </section>
+
+          <section class="city-results-section" id="city-results-section" hidden aria-labelledby="city-results-title">
+            <div class="results-head">
+              <h3 id="city-results-title">搜索结果</h3>
+              <span id="city-results-count" data-testid="city-results-count" aria-live="polite"></span>
+            </div>
+            <div class="city-results" id="city-results" data-testid="city-results" role="listbox" aria-label="城市搜索结果"></div>
+            <div class="city-empty" id="city-empty" data-testid="city-empty" hidden>
+              <div class="empty-mark" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M8.5 11h5"/>
+                </svg>
+              </div>
+              <p class="empty-title">没有找到“<strong id="city-empty-query"></strong>”</p>
+              <p class="empty-copy">试试只输入城市或区县名称，也可以输入拼音或首字母。</p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="city-footer">
+          <span>已收录 <strong id="region-count">—</strong> 个中国省市及区县</span>
+          <span class="key-hints"><kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 确认 · <kbd>Esc</kbd> 关闭</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="src/newtab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "晴日 · 天气主页",
+  "short_name": "晴日天气",
+  "version": "1.0.0",
+  "description": "打开新标签页，查看中国各地实时天气、今日预报与贴心的穿搭建议。",
+  "author": "SnowyZhang",
+  "homepage_url": "https://github.com/SnowyZhang/qingri-weather",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyDG99NwbRCHoHokfNeJUAuK2yWdxnRvQlJ8m/iPhMUEpoW1VuBYnxUj+212LJtlkvtZu4Iljzied/RkHeKnWTiaP5cBzI+PQM2b82OQoXRrETWpMsTNmV14jcGRF9PbFTX54/1/7ob5s/b/zfe9SWMOjZ3mhc01amsG77mW1N4FS5jLbwUQPmU7l8GeTXjS1HSPc8xL9k91hD+DKyZny+8LrOvN9OghN1nIqOY0W8r2aBiCkVOsp/3v3DH4+aNK7o/iORR+S0zoHAsGkiAORpOeqYHn1J4zDlBCpJXnaYkHfWQj5urPVDAooZzukIJfm1EBwyz8uoqBwQo7QyA0+MQIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "晴日天气",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*"
+  ]
+}

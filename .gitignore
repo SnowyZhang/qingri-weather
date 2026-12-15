@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.cache/
+.tmp/
+dist/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db

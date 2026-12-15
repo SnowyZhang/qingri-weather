@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light;
+  --ink: #173343;
+  --ink-strong: #0d2535;
+  --ink-soft: #4c6471;
+  --muted: #72838a;
+  --paper: #f4f0e7;
+  --paper-deep: #ebe5d9;
+  --surface: #fffdf8;
+  --surface-soft: #faf7f0;
+  --line: rgba(18, 45, 61, 0.09);
+  --line-strong: rgba(18, 45, 61, 0.16);
+  --accent: #1c5c8d;
+  --accent-strong: #123f64;
+  --accent-soft: #e8f1f7;
+  --sun: #f4a64d;
+  --sun-soft: #fbead3;
+  --sage: #6f907d;
+  --danger: #a4492d;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-soft: 0 24px 60px -42px rgba(20, 50, 72, 0.38), 0 2px 8px rgba(20, 50, 72, 0.035);
+  --shadow-lift: 0 34px 70px -42px rgba(11, 39, 64, 0.65);
+  --font-sans: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-reading: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "SimSun", Georgia, serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+dt {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(244, 166, 77, 0.32);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(31, 96, 147, 0.6);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.glyph {
+  display: block;
+  flex: none;
+}
+
+.is-spinning {
+  animation: spin 0.95s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

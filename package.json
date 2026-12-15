@@ -1,0 +1,29 @@
+{
+  "name": "qingri-weather",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "晴日 · 一款在 Microsoft Edge 新标签页展示今日天气、城市气温与穿搭建议的浏览器扩展。",
+  "author": "SnowyZhang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SnowyZhang/qingri-weather.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data:regions": "node scripts/build-regions.mjs",
+    "icons": "python scripts/generate-icons.py",
+    "test": "node --test --experimental-test-isolation=none tests/*.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:live": "node tests/live-api.mjs",
+    "check": "npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "pinyin-pro": "^3.29.5",
+    "playwright": "^1.66.0"
+  }
+}

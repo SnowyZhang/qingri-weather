@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>晴日天气</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/weather-art.css">
+    <link rel="stylesheet" href="styles/popup.css">
+  </head>
+  <body class="popup-body">
+    <main class="popup-shell" id="popup-shell" data-state="loading" aria-busy="true">
+      <header class="popup-topbar">
+        <div class="popup-brand">
+          <img src="icons/icon48.png" width="28" height="28" alt="">
+          <span class="popup-brand-name">晴日</span>
+          <span class="popup-brand-en">QINGRI</span>
+        </div>
+        <button class="popup-icon-button" id="popup-refresh" data-testid="popup-refresh" type="button" aria-label="刷新天气" title="刷新天气">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 6.1"/>
+            <path d="M20 4v7h-7"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="popup-weather" id="popup-weather" data-testid="popup-weather" data-sky="partly-day" data-state="loading" aria-label="今日天气">
+        <div class="popup-loading" id="popup-loading" data-testid="popup-loading">
+          <div class="popup-loading-orbit" aria-hidden="true"><span></span></div>
+          <p>正在看看窗外的天气…</p>
+        </div>
+
+        <div class="popup-error" id="popup-error" data-testid="popup-error" hidden>
+          <p class="popup-error-title">天气暂时走丢了</p>
+          <p class="popup-error-message" id="popup-error-message">请检查网络后再试一次。</p>
+          <button class="popup-retry-button" id="popup-retry" data-testid="popup-retry" type="button">重新获取</button>
+        </div>
+
+        <div class="popup-content" id="popup-content" data-testid="popup-content" hidden>
+          <div class="popup-weather-top">
+            <button class="popup-location" id="popup-location" data-testid="popup-location" type="button" aria-label="切换城市" title="切换城市">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span class="popup-location-label" id="popup-location-label" data-testid="popup-location-label">选择城市</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <span class="popup-update" id="popup-update" data-testid="popup-update" data-status="idle" role="status" aria-live="polite">正在获取天气…</span>
+          </div>
+          <div class="popup-main">
+            <div class="popup-reading">
+              <span class="popup-temp" id="popup-temp" data-testid="popup-temp">--°</span>
+              <div class="popup-condition-row">
+                <span class="popup-condition" id="popup-condition" data-testid="popup-condition">—</span>
+                <span class="popup-feels" id="popup-feels" data-testid="popup-feels">体感 --°</span>
+              </div>
+              <p class="popup-range" id="popup-range" data-testid="popup-range">最高 --° · 最低 --°</p>
+            </div>
+            <div class="popup-art" id="popup-art" data-testid="popup-art" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="popup-advice" id="popup-advice" data-testid="popup-advice" data-state="loading" aria-label="今日穿搭">
+        <div class="popup-advice-loading" id="popup-advice-loading" aria-hidden="true">
+          <div class="popup-skeleton popup-skeleton-eyebrow"></div>
+          <div class="popup-skeleton popup-skeleton-title"></div>
+          <div class="popup-skeleton popup-skeleton-line"></div>
+          <div class="popup-skeleton popup-skeleton-line"></div>
+          <div class="popup-skeleton popup-skeleton-tip"></div>
+        </div>
+        <div class="popup-advice-empty" id="popup-advice-empty" data-testid="popup-advice-empty" hidden>
+          <p>等天气回来，再为你搭配今天。</p>
+        </div>
+        <div class="popup-advice-content" id="popup-advice-content" data-testid="popup-advice-content" hidden>
+          <header class="popup-advice-head">
+            <div>
+              <p class="eyebrow">OUTFIT NOTES</p>
+              <h2>今日穿搭 · <span id="popup-tier" data-testid="popup-tier">—</span></h2>
+            </div>
+            <span class="popup-basis" id="popup-basis" data-testid="popup-basis">—</span>
+          </header>
+          <p class="popup-summary" id="popup-summary" data-testid="popup-summary"></p>
+          <dl class="popup-outfit-list" id="popup-items" data-testid="popup-items"></dl>
+          <div class="popup-tip-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6M10 21h4"/>
+              <path d="M8.5 14.5a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/>
+            </svg>
+            <p id="popup-tip" data-testid="popup-tip"></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="popup-actions">
+        <button class="popup-action popup-action-secondary" id="popup-open-home" data-testid="open-home" type="button">
+          打开天气主页
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9"/>
+          </svg>
+        </button>
+        <button class="popup-action popup-action-primary" id="popup-change-city" data-testid="change-city" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          切换城市
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h13M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </footer>
+
+      <p class="popup-footnote">天气数据来自 Open-Meteo · 仅供生活参考</p>
+    </main>
+
+    <script type="module" src="src/popup.js"></script>
+  </body>
+</html>
